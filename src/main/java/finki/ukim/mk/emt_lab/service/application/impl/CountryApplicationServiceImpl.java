@@ -1,0 +1,31 @@
+package finki.ukim.mk.emt_lab.service.application.impl;
+
+import finki.ukim.mk.emt_lab.model.domain.Country;
+import finki.ukim.mk.emt_lab.model.dto.CreateCountryDto;
+import finki.ukim.mk.emt_lab.model.dto.DisplayCountryDto;
+import finki.ukim.mk.emt_lab.service.application.CountryApplicationService;
+import finki.ukim.mk.emt_lab.service.domain.CountryService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+@Slf4j
+@Service
+public class CountryApplicationServiceImpl implements CountryApplicationService {
+
+    private final CountryService countryService;
+
+    public CountryApplicationServiceImpl(CountryService countryService) {
+        this.countryService = countryService;
+    }
+
+    @Override
+    public DisplayCountryDto getById(Long id) {
+        return DisplayCountryDto.from(countryService.findById(id));
+    }
+
+    @Override
+    public DisplayCountryDto createCountry(CreateCountryDto createCountryDto) {
+        Country country = createCountryDto.toCountry();
+        return DisplayCountryDto.from(this.countryService.createCountry(country));
+    }
+}
