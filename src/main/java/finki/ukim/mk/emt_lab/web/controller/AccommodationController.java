@@ -2,13 +2,21 @@ package finki.ukim.mk.emt_lab.web.controller;
 
 import finki.ukim.mk.emt_lab.model.dto.CreateAccomodationDto;
 import finki.ukim.mk.emt_lab.model.dto.DisplayAccomodationDto;
+import finki.ukim.mk.emt_lab.model.enums.AccommodationCategory;
+import finki.ukim.mk.emt_lab.model.projections.AccomodationExpandedProjection;
+import finki.ukim.mk.emt_lab.model.projections.AccomodationShortProjection;
+import finki.ukim.mk.emt_lab.model.views.AccomodationView;
+import finki.ukim.mk.emt_lab.model.views.CategoryStatisticsView;
 import finki.ukim.mk.emt_lab.service.application.AccomodationApplicationService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/accommodations")
@@ -21,8 +29,20 @@ public class AccommodationController {
     }
 
     @GetMapping
-    public List<DisplayAccomodationDto> getAll() {
-        return this.accomodationApplicationService.getAll();
+    public Page<DisplayAccomodationDto> getAll(@RequestParam(required = false) AccommodationCategory accommodationCategory,
+                                               @RequestParam(required = false) Long hostId,
+                                               @RequestParam(required = false) Long hostCountryId,
+                                               @RequestParam(required = false) Integer numRooms,
+                                               @RequestParam(required = false) Boolean hasAvailableRooms,
+                                               Pageable pageable) {
+        return this.accomodationApplicationService.getAll(
+                accommodationCategory,
+                hostId,
+                hostCountryId,
+                numRooms,
+                hasAvailableRooms,
+                pageable
+        );
     }
 
     @GetMapping("/{id}")
@@ -54,4 +74,23 @@ public class AccommodationController {
         return ResponseEntity.ok(this.accomodationApplicationService.markAsRented(id));
     }
 
+    @GetMapping("/projections/short")
+    public Page<AccomodationShortProjection> getShortProjections(Pageable pageable) {
+        return this.accomodationApplicationService.findAllShortProjections(pageable);
+    }
+
+    @GetMapping("/projections/expanded")
+    public Page<AccomodationExpandedProjection> getExpandedProjections(Pageable pageable) {
+        return this.accomodationApplicationService.findAllExpandedProjections(pageable);
+    }
+
+    @GetMapping("/views/database")
+    public Page<AccomodationView> getDatabaseView(Pageable pageable) {
+        return this.accomodationApplicationService.getDatabaseView(pageable);
+    }
+
+    @GetMapping("/views/materialized-statistics")
+    public List<CategoryStatisticsView> getMaterializedViewStatistics(){
+        return accomodationApplicationService.getMaterializedViewStatistics();
+    }
 }
