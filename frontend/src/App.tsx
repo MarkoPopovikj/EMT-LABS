@@ -10,6 +10,8 @@ import HostsPage from './ui/pages/host/HostsPage/HostsPage';
 import HostDetailsPage from './ui/pages/host/HostDetailsPage/HostDetailsPage';
 import CountriesPage from './ui/pages/country/CountriesPage/CountriesPage';
 import CountryDetailsPage from './ui/pages/country/CountryDetailsPage/CountryDetailsPage';
+import UsersPage from './ui/pages/user/UsersPage/UsersPage';
+import UserDetailsPage from './ui/pages/user/UserDetailsPage/UserDetailsPage';
 
 const router = createBrowserRouter([
   {
@@ -64,6 +66,22 @@ const router = createBrowserRouter([
         element: (
           <ProtectedRoute>
             <CountryDetailsPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'users',
+        element: (
+          <ProtectedRoute>
+            <UsersPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'users/:id',
+        element: (
+          <ProtectedRoute>
+            <UserDetailsPage />
           </ProtectedRoute>
         ),
       },

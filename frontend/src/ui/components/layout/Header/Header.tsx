@@ -7,6 +7,7 @@ const navLinks = [
   { to: '/accommodations', label: 'Accommodations' },
   { to: '/hosts', label: 'Hosts' },
   { to: '/countries', label: 'Countries' },
+  { to: '/users', label: 'Users' },
 ];
 
 export default function Header() {
