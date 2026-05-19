@@ -42,7 +42,7 @@ export default function AccommodationDetailsPage() {
               size="small"
               label={accommodation.accommodationState}
               color={
-                accommodation.accommodationState === AccommodationState.AVAILABLE
+                accommodation.accommodationState === AccommodationState.GOOD
                   ? 'success'
                   : 'default'
               }

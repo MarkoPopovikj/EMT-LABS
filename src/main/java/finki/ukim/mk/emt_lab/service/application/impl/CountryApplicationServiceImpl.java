@@ -35,4 +35,15 @@ public class CountryApplicationServiceImpl implements CountryApplicationService 
         Country country = createCountryDto.toCountry();
         return DisplayCountryDto.from(this.countryService.createCountry(country));
     }
+
+    @Override
+    public DisplayCountryDto updateCountry(Long id, CreateCountryDto dto) {
+        Country updated = dto.toCountry();
+        return DisplayCountryDto.from(this.countryService.updateCountry(id, updated));
+    }
+
+    @Override
+    public void delete(Long id) {
+        this.countryService.deleteCountry(id);
+    }
 }

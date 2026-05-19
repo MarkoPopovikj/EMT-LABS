@@ -1,5 +1,5 @@
 import axiosInstance from '../axios/axios';
-import type { Accommodation, AccommodationFilters } from './types/accommodation';
+import type { Accommodation, AccommodationFilters, CreateAccommodationDto } from './types/accommodation';
 import type { SpringPage } from './types/page';
 
 export const accommodationApi = {
@@ -21,5 +21,19 @@ export const accommodationApi = {
   findById: async (id: number): Promise<Accommodation> => {
     const response = await axiosInstance.get<Accommodation>(`/accommodations/${id}`);
     return response.data;
+  },
+
+  create: async (dto: CreateAccommodationDto): Promise<Accommodation> => {
+    const response = await axiosInstance.post<Accommodation>('/accommodations', dto);
+    return response.data;
+  },
+
+  update: async (id: number, dto: CreateAccommodationDto): Promise<Accommodation> => {
+    const response = await axiosInstance.put<Accommodation>(`/accommodations/${id}`, dto);
+    return response.data;
+  },
+
+  remove: async (id: number): Promise<void> => {
+    await axiosInstance.delete(`/accommodations/${id}`);
   },
 };

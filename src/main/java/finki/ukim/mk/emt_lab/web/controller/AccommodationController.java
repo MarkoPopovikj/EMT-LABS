@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -51,12 +52,14 @@ public class AccommodationController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     public ResponseEntity<DisplayAccomodationDto> create(@RequestBody @Valid CreateAccomodationDto createDto) {
         DisplayAccomodationDto created = this.accomodationApplicationService.createAccomodation(createDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     public ResponseEntity<DisplayAccomodationDto> update(
             @PathVariable Long id,
             @RequestBody @Valid CreateAccomodationDto updateDto) {
@@ -64,12 +67,14 @@ public class AccommodationController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         this.accomodationApplicationService.delete(id);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{id}/rent")
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     public ResponseEntity<DisplayAccomodationDto> markAsRented(@PathVariable Long id) {
         return ResponseEntity.ok(this.accomodationApplicationService.markAsRented(id));
     }

@@ -5,6 +5,7 @@ import { authApi } from '../api/authApi';
 import { AuthContext } from '../contexts/authContext';
 import type { AuthUser } from '../api/types/auth';
 import type { LoginDto, RegisterDto } from '../api/types/auth';
+import type { Role } from '../api/types/enums';
 
 function decodeUserFromToken(token: string): AuthUser | null {
   try {
@@ -12,7 +13,7 @@ function decodeUserFromToken(token: string): AuthUser | null {
     if (!payload) return null;
     const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
     const json = atob(normalized);
-    const decoded = JSON.parse(json) as { sub?: string; role?: string };
+    const decoded = JSON.parse(json) as { sub?: string; role?: Role };
     if (!decoded.sub) return null;
     return { username: decoded.sub, role: decoded.role };
   } catch {

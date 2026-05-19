@@ -17,5 +17,5 @@ export interface LoginResponseDto {
 
 export interface AuthUser {
   username: string;
-  role?: string;
+  role?: import('./enums').Role;
 }

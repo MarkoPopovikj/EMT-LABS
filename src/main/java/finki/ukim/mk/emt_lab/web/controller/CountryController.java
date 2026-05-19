@@ -6,6 +6,7 @@ import finki.ukim.mk.emt_lab.service.application.CountryApplicationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,8 +32,22 @@ public class CountryController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     public ResponseEntity<DisplayCountryDto> create(@RequestBody @Valid CreateCountryDto createDto) {
         DisplayCountryDto created = this.countryApplicationService.createCountry(createDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
+    public ResponseEntity<DisplayCountryDto> update(@PathVariable Long id, @RequestBody @Valid CreateCountryDto updateDto) {
+        return ResponseEntity.ok(this.countryApplicationService.updateCountry(id, updateDto));
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        this.countryApplicationService.delete(id);
+        return ResponseEntity.ok().build();
     }
 }

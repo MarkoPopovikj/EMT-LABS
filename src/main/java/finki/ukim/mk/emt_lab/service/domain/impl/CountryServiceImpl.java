@@ -34,4 +34,17 @@ public class CountryServiceImpl implements CountryService {
     public Country createCountry(Country country) {
         return this.countryRepository.save(country);
     }
+
+    @Override
+    public Country updateCountry(Long id, Country country) {
+        Country existing = findById(id);
+        existing.setName(country.getName());
+        existing.setContinent(country.getContinent());
+        return this.countryRepository.save(existing);
+    }
+
+    @Override
+    public void deleteCountry(Long id) {
+        this.countryRepository.deleteById(id);
+    }
 }

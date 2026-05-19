@@ -16,6 +16,10 @@ public interface HostApplicationService {
 
     DisplayHostDto createHost(CreateHostDto displayHostDto);
 
+    DisplayHostDto updateHost(Long id, CreateHostDto dto);
+
+    void delete(Long id);
+
     Page<CountryHostStatisticsProjection> getCountryHostStatistics(Pageable pageable);
 
 }

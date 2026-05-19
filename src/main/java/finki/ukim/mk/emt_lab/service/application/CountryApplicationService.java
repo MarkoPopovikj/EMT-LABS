@@ -12,4 +12,8 @@ public interface CountryApplicationService {
     DisplayCountryDto getById(Long id);
 
     DisplayCountryDto createCountry(CreateCountryDto createCountryDto);
+
+    DisplayCountryDto updateCountry(Long id, CreateCountryDto dto);
+
+    void delete(Long id);
 }

@@ -11,4 +11,8 @@ public interface CountryService {
     Country findById(Long id);
 
     Country createCountry(Country country);
+
+    Country updateCountry(Long id, Country country);
+
+    void deleteCountry(Long id);
 }

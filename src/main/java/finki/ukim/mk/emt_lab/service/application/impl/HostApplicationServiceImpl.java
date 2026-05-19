@@ -46,6 +46,18 @@ public class HostApplicationServiceImpl implements HostApplicationService {
     }
 
     @Override
+    public DisplayHostDto updateHost(Long id, CreateHostDto dto) {
+        Country country = this.countryService.findById(dto.countryId());
+        Host updated = dto.toHost(country);
+        return DisplayHostDto.from(this.hostService.updateHost(id, updated));
+    }
+
+    @Override
+    public void delete(Long id) {
+        this.hostService.deleteHost(id);
+    }
+
+    @Override
     public Page<CountryHostStatisticsProjection> getCountryHostStatistics(Pageable pageable) {
         return this.hostService.getCountryHostStatistics(pageable);
     }

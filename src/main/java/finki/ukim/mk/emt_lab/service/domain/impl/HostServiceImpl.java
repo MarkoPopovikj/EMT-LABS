@@ -39,6 +39,20 @@ public class HostServiceImpl implements HostService {
     }
 
     @Override
+    public Host updateHost(Long id, Host host) {
+        Host existing = findById(id);
+        existing.setName(host.getName());
+        existing.setSurname(host.getSurname());
+        existing.setCountry(host.getCountry());
+        return this.hostRepository.save(existing);
+    }
+
+    @Override
+    public void deleteHost(Long id) {
+        this.hostRepository.deleteById(id);
+    }
+
+    @Override
     public Page<CountryHostStatisticsProjection> getCountryHostStatistics(Pageable pageable) {
         return this.hostRepository.findAllCountryHostStatisticsProjection(pageable);
     }

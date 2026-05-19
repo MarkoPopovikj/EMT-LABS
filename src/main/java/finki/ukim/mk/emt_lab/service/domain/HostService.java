@@ -14,5 +14,9 @@ public interface HostService {
 
     Host createHost(Host host);
 
+    Host updateHost(Long id, Host host);
+
+    void deleteHost(Long id);
+
     Page<CountryHostStatisticsProjection> getCountryHostStatistics(Pageable pageable);
 }

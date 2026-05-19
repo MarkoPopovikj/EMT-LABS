@@ -4,3 +4,9 @@ export interface Host {
   surname: string;
   countryId: number;
 }
+
+export interface CreateHostDto {
+  name: string;
+  surname: string;
+  countryId: number;
+}

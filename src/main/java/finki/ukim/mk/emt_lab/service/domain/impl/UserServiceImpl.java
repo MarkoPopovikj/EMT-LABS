@@ -3,6 +3,7 @@ package finki.ukim.mk.emt_lab.service.domain.impl;
 import finki.ukim.mk.emt_lab.model.domain.User;
 import finki.ukim.mk.emt_lab.model.enums.Role;
 import finki.ukim.mk.emt_lab.model.exception.InvalidUsernameOrPasswordException;
+import finki.ukim.mk.emt_lab.model.exception.PasswordsDoNotMatchException;
 import finki.ukim.mk.emt_lab.model.exception.UsernameAlreadyExistsException;
 import finki.ukim.mk.emt_lab.repository.UserRepository;
 import finki.ukim.mk.emt_lab.service.domain.UserService;
@@ -23,9 +24,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User register(String username, String password, String name, String surname, Role role) {
+    public User register(String username, String password, String repeatPassword, String name, String surname, Role role) {
         if (username == null || username.isBlank() || password == null || password.isBlank()) {
             throw new InvalidUsernameOrPasswordException();
+        }
+        if (!password.equals(repeatPassword)) {
+            throw new PasswordsDoNotMatchException();
         }
         if (this.userRepository.existsByUsername(username)) {
             throw new UsernameAlreadyExistsException(username);

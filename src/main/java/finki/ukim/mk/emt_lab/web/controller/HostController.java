@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,9 +35,23 @@ public class HostController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
     public ResponseEntity<DisplayHostDto> create(@RequestBody @Valid CreateHostDto createDto) {
         DisplayHostDto created = this.hostApplicationService.createHost(createDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
+    public ResponseEntity<DisplayHostDto> update(@PathVariable Long id, @RequestBody @Valid CreateHostDto updateDto) {
+        return ResponseEntity.ok(this.hostApplicationService.updateHost(id, updateDto));
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRATOR')")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        this.hostApplicationService.delete(id);
+        return ResponseEntity.ok().build();
     }
 
     @GetMapping("/country/statistics")
