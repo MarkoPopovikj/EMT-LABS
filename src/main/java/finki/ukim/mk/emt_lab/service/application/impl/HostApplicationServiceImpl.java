@@ -4,11 +4,16 @@ import finki.ukim.mk.emt_lab.model.domain.Country;
 import finki.ukim.mk.emt_lab.model.domain.Host;
 import finki.ukim.mk.emt_lab.model.dto.CreateHostDto;
 import finki.ukim.mk.emt_lab.model.dto.DisplayHostDto;
+import finki.ukim.mk.emt_lab.model.projection.CountryHostStatisticsProjection;
 import finki.ukim.mk.emt_lab.service.application.HostApplicationService;
 import finki.ukim.mk.emt_lab.service.domain.CountryService;
 import finki.ukim.mk.emt_lab.service.domain.HostService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Slf4j
 @Service
@@ -23,8 +28,13 @@ public class HostApplicationServiceImpl implements HostApplicationService {
     }
 
     @Override
+    public List<DisplayHostDto> findAll() {
+        return DisplayHostDto.from(this.hostService.findAll());
+    }
+
+    @Override
     public DisplayHostDto getById(Long id) {
-        return null;
+        return DisplayHostDto.from(this.hostService.findById(id));
     }
 
     @Override
@@ -33,5 +43,10 @@ public class HostApplicationServiceImpl implements HostApplicationService {
         Host host = displayHostDto.toHost(country);
 
         return DisplayHostDto.from(this.hostService.createHost(host));
+    }
+
+    @Override
+    public Page<CountryHostStatisticsProjection> getCountryHostStatistics(Pageable pageable) {
+        return this.hostService.getCountryHostStatistics(pageable);
     }
 }

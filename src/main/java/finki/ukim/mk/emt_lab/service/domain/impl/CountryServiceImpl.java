@@ -7,6 +7,8 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Slf4j
 @Service
 public class CountryServiceImpl implements CountryService {
@@ -15,6 +17,11 @@ public class CountryServiceImpl implements CountryService {
 
     public CountryServiceImpl(CountryRepository countryRepository) {
         this.countryRepository = countryRepository;
+    }
+
+    @Override
+    public List<Country> findAll() {
+        return this.countryRepository.findAll();
     }
 
     @Override

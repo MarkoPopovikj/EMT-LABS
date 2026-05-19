@@ -11,7 +11,6 @@ public record CreateHostDto(
         @NotBlank(message = "A surname is required.")
         String surname,
 
-        @NotBlank(message = "A country is required.")
         Long countryId
 ) {
     public Host toHost(Country country) {

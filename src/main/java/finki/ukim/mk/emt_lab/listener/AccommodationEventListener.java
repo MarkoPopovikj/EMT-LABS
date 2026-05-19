@@ -1,4 +1,4 @@
-package finki.ukim.mk.emt_lab.listeners;
+package finki.ukim.mk.emt_lab.listener;
 
 import finki.ukim.mk.emt_lab.events.AccommodationRentedEvent;
 import finki.ukim.mk.emt_lab.model.domain.ActivityLog;

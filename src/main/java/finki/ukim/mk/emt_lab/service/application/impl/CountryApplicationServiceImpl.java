@@ -8,6 +8,8 @@ import finki.ukim.mk.emt_lab.service.domain.CountryService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Slf4j
 @Service
 public class CountryApplicationServiceImpl implements CountryApplicationService {
@@ -16,6 +18,11 @@ public class CountryApplicationServiceImpl implements CountryApplicationService 
 
     public CountryApplicationServiceImpl(CountryService countryService) {
         this.countryService = countryService;
+    }
+
+    @Override
+    public List<DisplayCountryDto> findAll() {
+        return DisplayCountryDto.from(this.countryService.findAll());
     }
 
     @Override

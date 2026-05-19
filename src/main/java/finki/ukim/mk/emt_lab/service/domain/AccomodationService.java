@@ -2,8 +2,8 @@ package finki.ukim.mk.emt_lab.service.domain;
 
 import finki.ukim.mk.emt_lab.model.domain.Accomodation;
 import finki.ukim.mk.emt_lab.model.enums.AccommodationCategory;
-import finki.ukim.mk.emt_lab.model.projections.AccomodationExpandedProjection;
-import finki.ukim.mk.emt_lab.model.projections.AccomodationShortProjection;
+import finki.ukim.mk.emt_lab.model.projection.AccomodationExpandedProjection;
+import finki.ukim.mk.emt_lab.model.projection.AccomodationShortProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

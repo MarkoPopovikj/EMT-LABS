@@ -1,0 +1,55 @@
+package finki.ukim.mk.emt_lab.service.domain.impl;
+
+import finki.ukim.mk.emt_lab.model.domain.User;
+import finki.ukim.mk.emt_lab.model.enums.Role;
+import finki.ukim.mk.emt_lab.model.exception.InvalidUsernameOrPasswordException;
+import finki.ukim.mk.emt_lab.model.exception.UsernameAlreadyExistsException;
+import finki.ukim.mk.emt_lab.repository.UserRepository;
+import finki.ukim.mk.emt_lab.service.domain.UserService;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserServiceImpl implements UserService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public User register(String username, String password, String name, String surname, Role role) {
+        if (username == null || username.isBlank() || password == null || password.isBlank()) {
+            throw new InvalidUsernameOrPasswordException();
+        }
+        if (this.userRepository.existsByUsername(username)) {
+            throw new UsernameAlreadyExistsException(username);
+        }
+        User user = new User(username, passwordEncoder.encode(password), name, surname, role == null ? Role.ROLE_USER : role);
+        return this.userRepository.save(user);
+    }
+
+    @Override
+    public User login(String username, String password) {
+        if (username == null || username.isBlank() || password == null || password.isBlank()) {
+            throw new InvalidUsernameOrPasswordException();
+        }
+        User user = this.userRepository.findByUsername(username)
+                .orElseThrow(InvalidUsernameOrPasswordException::new);
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new InvalidUsernameOrPasswordException();
+        }
+        return user;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return this.userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User '" + username + "' not found"));
+    }
+}

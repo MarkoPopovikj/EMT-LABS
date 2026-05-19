@@ -1,4 +1,4 @@
-package finki.ukim.mk.emt_lab.model.projections;
+package finki.ukim.mk.emt_lab.model.projection;
 
 import finki.ukim.mk.emt_lab.model.enums.AccommodationCategory;
 

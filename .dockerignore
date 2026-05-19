@@ -1,0 +1,9 @@
+.git
+.gitignore
+.idea
+target
+frontend
+*.md
+HELP.md
+CLAUDE.md
+skit.md
